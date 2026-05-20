@@ -1,0 +1,98 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: #08030a; /* Fond noir avec une très légère touche de violet */
+    height: 100vh;
+    overflow: hidden;
+    font-family: 'Arial Black', sans-serif;
+    position: relative;
+}
+
+/* Conteneur de la pluie en arrière-plan */
+#rain-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+/* Style des gouttes textuelles qui tombent */
+.drop {
+    position: absolute;
+    color: #ff7597;
+    font-size: 14px;
+    font-weight: bold;
+    white-space: nowrap;
+    /* Écrit le texte verticalement (de haut en bas) comme sur l'image */
+    writing-mode: vertical-rl; 
+    text-orientation: mixed;
+    text-shadow: 0 0 5px #ff7597;
+    opacity: 0.6;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-150px);
+        opacity: 0;
+    }
+    10% {
+        opacity: 0.6;
+    }
+    90% {
+        opacity: 0.6;
+    }
+    100% {
+        transform: translateY(105vh);
+        opacity: 0;
+    }
+}
+
+/* Alignement des éléments centraux */
+.main-interface {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    z-index: 10; /* Passe devant la pluie */
+}
+
+/* Le prénom géant au centre */
+.center-name {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 75px;
+    text-align: center;
+    line-height: 1.1;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px #ff2a5f, 0 0 30px #ff2a5f, 0 0 60px #ff2a5f;
+}
+
+/* Les deux gros cœurs sur les côtés */
+.heart {
+    font-size: 90px;
+    filter: drop-shadow(0 0 15px #ff2a5f) drop-shadow(0 0 30px #ff7597);
+    animation: pulse 2s ease-in-out infinite;
+    opacity: 0.6; /* Légère transparence pour un effet plus doux */
+}
+
+/* Petit effet de pulsation discret sur les cœurs pour donner de la vie */
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.08);
+    }
+}
